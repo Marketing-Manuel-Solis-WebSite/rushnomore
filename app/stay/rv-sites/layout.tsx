@@ -5,7 +5,9 @@ export const metadata: Metadata = seo({
   title: 'RV Park Near Mount Rushmore — 156 Sites from $41 | Rush No More',
   description: '156 RV sites near Mount Rushmore at Rush No More, Sturgis SD — from $41.22. 30/50 AMP, pull-throughs up to 100ft, luxury spa sites with private hot tubs.',
   path: '/stay/rv-sites',
-  image: '/images/RushMore-rv-camper-van.png',
+  image: '/images/GeneralImagesPark/IMG_8214.jpg',
+  imageWidth: 1448,
+  imageHeight: 1086,
   keywords: [
     'rv park near mount rushmore', 'rv resort sturgis south dakota',
     'full hookup rv park black hills', 'rv sites near sturgis sd',

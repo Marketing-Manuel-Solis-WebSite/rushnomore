@@ -5,7 +5,9 @@ export const metadata: Metadata = seo({
   title: 'Free Amenities — Pool, Hot Tubs & Beer Garden | Rush No More',
   description: 'Free resort amenities at Rush No More — pool, hot tubs, beer garden, game room, nature trails, bathhouses, complimentary Wi-Fi, cafe & more. No resort fees. Sturgis, SD.',
   path: '/amenities',
-  image: '/images/Pool/PoolWithPeople.jpeg',
+  image: '/images/GeneralImagesPark/IMG_8211.jpg',
+  imageWidth: 1536,
+  imageHeight: 1024,
   keywords: [
     'campground with pool near mount rushmore', 'rv park with pool south dakota',
     'campground amenities black hills', 'beer garden campground sturgis',

@@ -5,7 +5,9 @@ export const metadata: Metadata = seo({
   title: 'Sturgis Rally Campground — RV, Cabins & Tents | Rush No More',
   description: 'Sturgis Rally campsite bookings at Rush No More — RV, cabins & tents 5 mi from Main Street. Next rally & car show dates to be confirmed. Group events 20–200. Book early.',
   path: '/events',
-  image: '/images/BikeRally/IMG_9865.JPG',
+  image: '/images/BikeRally/IMG_8213-v2.jpg',
+  imageWidth: 1338,
+  imageHeight: 1086,
   keywords: [
     'sturgis rally campground', 'sturgis motorcycle rally campground',
     'sturgis rally rv sites', 'sturgis rally accommodations',

@@ -85,7 +85,7 @@ const CATEGORY_IMAGES: Record<string, string> = {
   'cabin-luxury': '/images/Cabins/CabinUlyssesGrant/PhotoMainUlyssesGrant.png',
   'rv-standard-30': '/images/rv-camper-van.png',
   'rv-standard-50': '/images/rv-camper-van.png',
-  'rv-luxury': '/images/vip-site.png',
+  'rv-luxury': '/images/GeneralImagesPark/IMG_7203.jpg',
   'rv-presidential': '/images/Jacuzzi/IMG_7205.jpeg',
   'tent-basic': '/images/Wooded-Tent-Area.png',
   'tent-electric': '/images/Wooded-Tent-Area.png',

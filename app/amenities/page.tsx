@@ -1,6 +1,5 @@
 'use client';
 
-import { useRef, useEffect } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
 import { motion } from 'framer-motion';
@@ -8,7 +7,7 @@ import { SITE, AMENITIES, REVIEWS, PET_POLICY_NOTE, POOL_SEASON_NOTE } from '@/d
 import { BookingCTA, SectionHeader } from '@/components/ui';
 import { FadeIn } from '@/components/motion';
 import { JsonLd } from '@/components/seo/JsonLd';
-import { breadcrumbSchema, faqSchema, videoSchema } from '@/lib/seo';
+import { breadcrumbSchema, faqSchema } from '@/lib/seo';
 import {
   ExternalLink, Star, ArrowRight,
   Beer, Waves, ShowerHead, WashingMachine, Wifi, PawPrint, Bike, Fuel,
@@ -51,7 +50,7 @@ const FEATURED_AMENITIES = [
     description: 'Our on-site Cafe serves up fresh food and drinks every weekend and throughout the full 10 days of Rally. A perfect spot to grab breakfast before heading out to explore the Black Hills, or a quick lunch between adventures. Enjoy indoor or outdoor seating with views of the resort grounds.',
     features: ['Open weekends year-round', 'Open all 10 days of Rally', 'Breakfast & lunch options', 'Indoor & outdoor seating', 'Fresh coffee & drinks'],
     hours: 'Weekends & Rally: 7 AM – 2 PM',
-    image: '/images/Cafe&SnackBar/IMG_7627.jpeg',
+    image: '/images/Cafe&SnackBar/IMG_7627-v2.jpg',
   },
   {
     icon: Gamepad2,
@@ -60,7 +59,7 @@ const FEATURED_AMENITIES = [
     description: 'Our game room is a hit with families and groups alike. Packed with arcade games, pool tables, and board games, it\'s the go-to spot when you need a break from the sun or want some indoor fun. Kids love it, teenagers actually put down their phones, and adults rediscover their competitive side.',
     features: ['Arcade games', 'Pool tables', 'Board games', 'Indoor activities', 'Family-friendly fun'],
     hours: 'Open 8 AM – 10 PM daily',
-    image: '/images/RecRoom/GamesRoom.jpeg',
+    image: '/images/RecRoom/IMG_9758-v2.jpg',
   },
 ];
 
@@ -96,18 +95,9 @@ const TIMELINE = [
 ];
 
 export default function AmenitiesPage() {
-  const videoRef = useRef<HTMLVideoElement>(null);
-
-  useEffect(() => {
-    const v = videoRef.current;
-    if (!v) return;
-    v.play().catch(() => {});
-  }, []);
-
   return (
     <>
       <JsonLd data={breadcrumbSchema([{ name: 'Home', url: '/' }, { name: 'Amenities', url: '/amenities' }])} />
-      <JsonLd data={videoSchema({ name: 'Rush No More Amenities Tour — Pool, Hot Tubs, Beer Garden & More', description: 'Free resort amenities at Rush No More campground near Mount Rushmore — pool, hot tub spas, beer garden, game room, nature trails, modern bathhouses & more. No resort fees.', thumbnailUrl: '/images/Pool/PoolWithPeople.jpeg', contentUrl: '/videos/rushnomore-amenities.mp4', uploadDate: '2025-01-01' })} />
       <JsonLd data={faqSchema([
         { q: 'Are amenities free at Rush No More?', a: 'Yes! Resort amenities are included free with every reservation — RV, cabin, or tent. This includes the pool, hot tubs, beer garden, game room, nature trails, bathhouses, Wi-Fi, and more.' },
         { q: 'Does Rush No More have a swimming pool?', a: `Yes! We have a swimming pool that is free for all registered guests. ${POOL_SEASON_NOTE}` },
@@ -118,24 +108,23 @@ export default function AmenitiesPage() {
       ])} />
 
       {/* ═══════════════════════════════════════════════════════════════
-          HERO — Full-screen video background
+          HERO, full-screen photo background
       ═══════════════════════════════════════════════════════════════ */}
       <section className="relative min-h-[85vh] flex items-center justify-center overflow-hidden bg-brand-navy">
-        <video
-          ref={videoRef}
-          className="absolute inset-0 w-full h-full object-cover"
-          src="/videos/rushnomore-amenities.mp4"
-          autoPlay
-          muted
-          loop
-          playsInline
-          poster="/images/DSC05580-s.png"
+        <Image
+          src="/images/GeneralImagesPark/IMG_8211.jpg"
+          alt="RV sites at Rush No More under a sunset sky in Sturgis, SD"
+          fill
+          priority
+          sizes="100vw"
+          className="object-cover"
         />
-        <div className="absolute inset-0 bg-black/30" />
+        <div className="absolute inset-0 bg-black/40 md:bg-black/25" />
+        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(0,0,0,0.7)_0%,rgba(0,0,0,0.5)_50%,rgba(0,0,0,0)_85%)]" />
 
         <div className="relative z-20 max-w-5xl mx-auto px-8 text-center text-white">
           <motion.span
-            className="badge-gold mb-8 inline-block !bg-brand-gold/30 !text-brand-gold-light"
+            className="badge-gold mb-8 inline-block !bg-brand-gold/30 !text-white"
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5 }}
@@ -561,7 +550,7 @@ export default function AmenitiesPage() {
                   <div className="w-full h-full bg-cover bg-center transition-transform duration-700 group-hover:scale-110" style={{ backgroundImage: "url('/images/GamesKids/ToboganKids.jpeg')" }} />
                 </div>
                 <div className="aspect-[3/4] rounded-2xl overflow-hidden shadow-lodge-lg group border border-white/10">
-                  <div className="w-full h-full bg-cover bg-center transition-transform duration-700 group-hover:scale-110" style={{ backgroundImage: "url('/images/Cafe&SnackBar/IMG_7627.jpeg')" }} />
+                  <div className="w-full h-full bg-cover bg-center transition-transform duration-700 group-hover:scale-110" style={{ backgroundImage: "url('/images/Cafe&SnackBar/IMG_7627-v2.jpg')" }} />
                 </div>
               </div>
             </div>
@@ -757,14 +746,15 @@ export default function AmenitiesPage() {
                 photos: [
                   { src: '/images/CommonAreas/basketball.jpeg', alt: 'Outdoor basketball court at Rush No More RV Resort, Sturgis SD' },
                   { src: '/images/GamesKids/ToboganKids.jpeg', alt: 'Kids playground slide and play area at Rush No More campground' },
-                  { src: '/images/RecRoom/GamesRoom.jpeg', alt: 'Indoor game room with arcade games and pool tables at Rush No More' },
+                  { src: '/images/RecRoom/IMG_9758-v2.jpg', alt: 'Game room with foosball and air hockey tables at Rush No More' },
                 ],
               },
               {
-                category: 'Camp Store & Cafe',
+                category: 'Camp Store, Cafe & Laundry',
                 photos: [
                   { src: '/images/Store/FrontStore.jpeg', alt: 'Rush No More camp store exterior' },
-                  { src: '/images/Cafe&SnackBar/IMG_7627.jpeg', alt: 'Cafe and snack bar at Rush No More' },
+                  { src: '/images/Cafe&SnackBar/IMG_7627-v2.jpg', alt: 'Cafe and snack bar at Rush No More' },
+                  { src: '/images/CommonAreas/IMG_9755.jpg', alt: 'Coin-operated laundry room at Rush No More' },
                 ],
               },
               {

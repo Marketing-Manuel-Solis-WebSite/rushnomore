@@ -5,7 +5,10 @@ export const metadata: Metadata = seo({
   title: 'Sturgis Rally Guide — Rides, Tips & Where to Stay | Rush No More',
   description: 'Sturgis Motorcycle Rally guide: held every August, next dates to be confirmed. Top rides, tips and where to stay — Rush No More is 5 miles from Main Street.',
   path: '/sturgis-rally',
-  image: '/images/BikeRally/IMG_9865.JPG',
+  image: '/images/BikeRally/IMG_8208.jpg',
+  imageWidth: 1536,
+  imageHeight: 1024,
+  imageAlt: 'Tents and touring motorcycles under the pines at Rush No More during the Sturgis Rally',
   keywords: [
     'sturgis motorcycle rally',
     'sturgis rally dates',

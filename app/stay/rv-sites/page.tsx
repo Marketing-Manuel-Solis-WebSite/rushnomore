@@ -41,7 +41,7 @@ export default function RVSitesPage() {
         name: 'RV Sites at Rush No More — Full Hookup 30/50 AMP',
         description: '156 RV sites near Mount Rushmore — water/electric and full-hookup (water/electric/sewer) options with 30/50 AMP. Pull-throughs up to 100 ft, luxury sites with cement slab and gas BBQ, and Luxury Spa sites with private hot tub.',
         url: '/stay/rv-sites',
-        image: '/images/RushMore-rv-camper-van.png',
+        image: '/images/GeneralImagesPark/IMG_8214.jpg',
         priceMin: '41.22',
         priceMax: '72.93',
         serviceType: 'RV Park Site Rental',
@@ -50,10 +50,10 @@ export default function RVSitesPage() {
 
       {/* ═══ HERO ═══ */}
       <section className="relative min-h-[70vh] flex items-center justify-center overflow-hidden bg-brand-navy">
-        <div className="absolute inset-0 bg-cover bg-center" style={{ backgroundImage: "url('/images/RushMore-rv-camper-van.png')" }} />
-        <div className="absolute inset-0 bg-brand-navy/60" />
+        <div className="absolute inset-0 bg-cover bg-[position:92%_center] md:bg-center" style={{ backgroundImage: "url('/images/GeneralImagesPark/IMG_8214.jpg')" }} role="img" aria-label="Motorhome and travel trailers parked on grass RV sites under pine trees at Rush No More" />
+        <div className="absolute inset-0 bg-brand-navy/80" />
         <div className="relative z-10 max-w-5xl mx-auto px-4 text-center text-white py-32">
-          <span className="inline-block px-5 py-2 bg-brand-gold/30 text-brand-gold-light text-xs font-black uppercase tracking-[0.2em] rounded-full mb-6">
+          <span className="inline-block px-5 py-2 bg-brand-gold/30 text-white text-xs font-black uppercase tracking-[0.2em] rounded-full mb-6">
             RV Park Near Mount Rushmore
           </span>
           <h1 className="text-4xl md:text-5xl lg:text-6xl font-display mb-6 leading-[1.1]">
@@ -71,7 +71,7 @@ export default function RVSitesPage() {
             ].map((s, i) => (
               <div key={i} className="text-center">
                 <span className="font-display text-3xl text-brand-gold font-bold block">{s.val}</span>
-                <span className="text-[10px] text-white/50 uppercase tracking-widest font-bold">{s.label}</span>
+                <span className="text-[10px] text-white/80 uppercase tracking-widest font-bold">{s.label}</span>
               </div>
             ))}
           </div>

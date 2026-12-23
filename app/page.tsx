@@ -144,8 +144,8 @@ export default function HomePage() {
               <div className="grid grid-cols-1 lg:grid-cols-2 min-h-[480px] md:min-h-[540px]">
                 <div className="relative overflow-hidden min-h-[320px] lg:min-h-full">
                   <Image
-                    src="/images/RushMore-rv-camper-van.png"
-                    alt="RV camper at Rush No More — full hookup RV park near Mount Rushmore in Sturgis, SD"
+                    src="/images/GeneralImagesPark/IMG_7204.jpg"
+                    alt="Luxury RV site with cement slab, patio table, grill and private hot tub at Rush No More in Sturgis, SD"
                     fill
                     sizes="(max-width: 1024px) 100vw, 50vw"
                     className="object-cover transition-transform duration-[1.2s] ease-out group-hover:scale-110"
@@ -415,8 +415,8 @@ export default function HomePage() {
                   </div>
                   <div className="aspect-square rounded-2xl overflow-hidden shadow-lodge-lg group border-2 border-white relative">
                     <Image
-                      src="/images/rv-camper-van.png"
-                      alt="RV camper van at Rush No More RV park near Sturgis, South Dakota"
+                      src="/images/GeneralImagesPark/IMG_7030.jpg"
+                      alt="Grass RV sites with picnic tables and parked RVs below pine-covered hills at Rush No More"
                       fill
                       sizes="(max-width: 1024px) 50vw, 25vw"
                       className="object-cover transition-transform duration-700 group-hover:scale-110"
@@ -497,7 +497,7 @@ export default function HomePage() {
               <p className="text-brand-navy/70 text-lg leading-relaxed font-medium mb-6">Take a drone tour of our beautiful resort and see why thousands choose Rush No More as their Black Hills home base.</p>
               <div className="grid grid-cols-3 gap-3">
                 {[
-                  { img: '/images/vip-site.png', label: 'Luxury Sites', alt: 'Rush No More luxury RV site with cement slab and gas BBQ' },
+                  { img: '/images/GeneralImagesPark/IMG_7203.jpg', label: 'Luxury Sites', alt: 'Rush No More luxury RV site with cement slab and gas BBQ' },
                   { img: '/images/Jacuzzi/JacuzziRNM.jpeg', label: 'Hot Tub Spa', alt: 'Outdoor hot tub spa at Rush No More RV Resort in Sturgis, SD' },
                   { img: '/images/Aereal-2_1400.png', label: 'Aerial View', alt: 'Aerial drone view of Rush No More RV Resort and campground in the Black Hills' },
                 ].map((thumb, i) => (
@@ -856,7 +856,7 @@ export default function HomePage() {
             >
               <div className="relative aspect-[16/10] overflow-hidden">
                 <Image
-                  src="/images/vip-site.png"
+                  src="/images/GeneralImagesPark/IMG_7203.jpg"
                   alt="Rush No More luxury RV site for Sturgis Rally guests"
                   fill
                   sizes="(max-width: 768px) 100vw, 33vw"

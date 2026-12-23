@@ -23,6 +23,7 @@ export function seo(o: {
   image?: string;
   imageWidth?: number;
   imageHeight?: number;
+  imageAlt?: string;
   keywords?: string[];
   noindex?: boolean;
   ogType?: 'website' | 'article' | 'profile';
@@ -37,7 +38,7 @@ export function seo(o: {
   const imgUrl = img.startsWith('http') ? img : `${DOMAIN}${img}`;
   const imgW = o.imageWidth ?? 1400;
   const imgH = o.imageHeight ?? 900;
-  const altText = `Rush No More RV Resort & Campground — ${o.title.split('—')[0].trim()} — Black Hills, Sturgis South Dakota`;
+  const altText = o.imageAlt ?? `Rush No More RV Resort & Campground — ${o.title.split('—')[0].trim()} — Black Hills, Sturgis South Dakota`;
   return {
     title: { absolute: full },
     description: o.description,

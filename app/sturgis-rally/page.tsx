@@ -12,11 +12,9 @@ import {
 } from 'lucide-react';
 
 const RALLY_GALLERY = [
-  { src: '/images/BikeRally/IMG_9865.JPG', alt: 'Motorcycles parked at Rush No More during the Sturgis Motorcycle Rally' },
-  { src: '/images/BikeRally/IMG_9866.JPG', alt: 'Sturgis Rally riders gathered at Rush No More base camp' },
-  { src: '/images/BikeRally/IMG_9867.JPG', alt: 'Custom motorcycle at Sturgis Rally near Rush No More' },
-  { src: '/images/BikeRally/IMG_9868.JPG', alt: 'Sturgis Rally bikes lined up on a Black Hills morning' },
-  { src: '/images/BikeRally/IMG_9869.JPG', alt: 'Riders relaxing at Rush No More during the Sturgis Motorcycle Rally' },
+  { src: '/images/BikeRally/IMG_8206.jpg', alt: 'Tents pitched along a fence under a large pine at Rush No More, with RVs and a motorcycle parked behind during the Sturgis Rally' },
+  { src: '/images/BikeRally/IMG_8205.jpg', alt: 'Motorcycles parked under a red canopy beside a tent among the pine trees at Rush No More during the Sturgis Rally' },
+  { src: '/images/BikeRally/IMG_8215.jpg', alt: 'A covered motorcycle trailer and tents under the pines at Rush No More during the Sturgis Rally' },
 ];
 
 const RALLY_FACTS = [
@@ -65,14 +63,14 @@ export default function Page() {
       <Breadcrumbs items={[{ name: 'Sturgis Motorcycle Rally', url: '/sturgis-rally' }]} />
 
       {/* Hero */}
-      <section className="relative bg-brand-navy text-white py-24 md:py-32 overflow-hidden">
+      <section className="relative bg-brand-navy text-white pt-16 pb-52 md:py-32 overflow-hidden">
         <div
-          className="absolute inset-0 bg-cover bg-center opacity-50"
-          style={{ backgroundImage: "url('/images/BikeRally/IMG_9865.JPG')" }}
+          className="absolute inset-0 bg-[length:auto_122%] bg-[position:64%_0%] md:bg-cover md:bg-[position:center_55%]"
+          style={{ backgroundImage: "url('/images/BikeRally/IMG_8208.jpg')" }}
           role="img"
-          aria-label="Motorcycles at Rush No More during the Sturgis Motorcycle Rally"
+          aria-label="Tents and touring motorcycles under the pines at Rush No More during the Sturgis Rally"
         />
-        <div className="absolute inset-0 bg-gradient-to-t from-brand-navy via-brand-navy/75 to-brand-navy/30" />
+        <div className="absolute inset-0 bg-brand-navy/60" />
         <div className="relative max-w-6xl mx-auto px-4 text-center">
           <span className="inline-block px-5 py-2 bg-brand-gold text-white text-xs font-black uppercase tracking-[0.2em] rounded-full mb-6">
             ★ Every August · Next Dates to Be Confirmed ★
@@ -85,7 +83,7 @@ export default function Page() {
             <strong> 5 miles from Main Street Sturgis</strong>. Over a decade as a rally HQ, beer garden on
             site, and every legendary ride within minutes of your tent, cabin or RV.
           </p>
-          <div className="flex flex-col sm:flex-row items-center justify-center gap-3">
+          <div className="flex flex-wrap items-center justify-center gap-3">
             <Link
               href="/sturgis-rally-camping"
               className="inline-flex items-center gap-2 px-8 py-4 bg-brand-gold text-white font-bold rounded-xl shadow-gold hover:brightness-110 transition-all uppercase tracking-wider"
@@ -234,13 +232,13 @@ export default function Page() {
             {RALLY_GALLERY.map((img, i) => (
               <div
                 key={img.src}
-                className={`relative rounded-2xl overflow-hidden shadow-lodge border border-brand-gold/10 ${i === 0 ? 'lg:col-span-2 lg:row-span-2 aspect-[4/3]' : 'aspect-[4/3]'}`}
+                className={`relative rounded-2xl overflow-hidden shadow-lodge border border-brand-gold/10 ${i === 0 ? 'sm:col-span-2 lg:row-span-2 aspect-[4/3]' : 'aspect-[4/3]'}`}
               >
                 <Image
                   src={img.src}
                   alt={img.alt}
                   fill
-                  sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+                  sizes={i === 0 ? '(max-width: 1024px) 100vw, 66vw' : '(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw'}
                   className="object-cover hover:scale-105 transition-transform duration-700"
                   priority={i === 0}
                 />
