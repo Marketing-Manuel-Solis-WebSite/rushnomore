@@ -1,6 +1,7 @@
 'use client';
 
 import { useRef, useEffect, useState } from 'react';
+import { createPortal } from 'react-dom';
 import Link from 'next/link';
 import Image from 'next/image';
 import { motion, AnimatePresence } from 'framer-motion';
@@ -90,6 +91,23 @@ export default function StayPage() {
     setImgIdx(0);
   };
   const cabinImages = selectedCabin?.images ?? [];
+
+  useEffect(() => {
+    if (!selectedCabin) return;
+    const last = (selectedCabin.images?.length ?? 1) - 1;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setSelectedCabin(null);
+      if (e.key === 'ArrowLeft') setImgIdx((i) => Math.max(i - 1, 0));
+      if (e.key === 'ArrowRight') setImgIdx((i) => Math.min(i + 1, last));
+    };
+    const { overflow } = document.documentElement.style;
+    document.documentElement.style.overflow = 'hidden';
+    window.addEventListener('keydown', onKey);
+    return () => {
+      document.documentElement.style.overflow = overflow;
+      window.removeEventListener('keydown', onKey);
+    };
+  }, [selectedCabin]);
 
   useEffect(() => {
     heroVideoRef.current?.play().catch(() => {});
@@ -270,7 +288,7 @@ export default function StayPage() {
             className="absolute inset-0 w-full h-full object-cover"
             src="/videos/RNM-stay.mp4"
             autoPlay muted loop playsInline preload="auto"
-            poster="/images/RushMore-rv-camper-van.png"
+            poster="/images/GeneralImagesPark/IMG_8499.jpg"
           />
           <div className="absolute inset-0 bg-brand-navy/80" />
 
@@ -971,7 +989,7 @@ export default function StayPage() {
       <BookingCTA title="Ready to Book Your Black Hills Stay?" subtitle="RV starts at $41.22 | Cabins starts at $51.76 | Tent from $35/night — all amenities included. Prices vary by weekday, weekend, Rally & holidays." />
 
       {/* ═══ CABIN DETAIL MODAL ═══ */}
-      <AnimatePresence>
+      {typeof document !== 'undefined' && createPortal(<AnimatePresence>
         {selectedCabin && cabinImages.length > 0 && (
           <motion.div
             key="cabin-modal-backdrop"
@@ -979,7 +997,7 @@ export default function StayPage() {
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             transition={{ duration: 0.2 }}
-            className="fixed inset-0 z-50 flex items-end md:items-center justify-center bg-black/70 backdrop-blur-sm"
+            className="fixed inset-0 z-[70] flex items-end md:items-center justify-center bg-black/70 backdrop-blur-sm"
             onClick={() => setSelectedCabin(null)}
           >
             <motion.div
@@ -988,19 +1006,15 @@ export default function StayPage() {
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: 80 }}
               transition={{ duration: 0.25, ease: 'easeOut' }}
-              className="w-full md:w-auto md:min-w-[500px] md:max-w-2xl bg-white rounded-t-2xl md:rounded-2xl max-h-[88vh] md:max-h-[85vh] overflow-hidden shadow-2xl flex flex-col md:mx-4"
+              className="relative w-full md:w-auto md:min-w-[500px] md:max-w-2xl bg-white rounded-t-2xl md:rounded-2xl max-h-[88vh] md:max-h-[85vh] overflow-hidden shadow-2xl flex flex-col md:mx-4"
               onClick={(e) => e.stopPropagation()}
             >
-              {/* Mobile drag handle */}
-              <div className="flex justify-center pt-2 pb-1 md:hidden shrink-0">
-                <div className="w-10 h-1 bg-gray-300 rounded-full" />
-              </div>
-
               {/* Scrollable content */}
               <div className="overflow-y-auto flex-1 overscroll-contain">
                 {/* Close button */}
                 <button
                   onClick={() => setSelectedCabin(null)}
+                  aria-label="Close"
                   className="absolute top-3 right-3 z-20 w-9 h-9 bg-black/50 hover:bg-black/70 text-white rounded-full flex items-center justify-center transition-colors md:top-4 md:right-4"
                 >
                   <X className="w-4 h-4" />
@@ -1097,7 +1111,7 @@ export default function StayPage() {
             </motion.div>
           </motion.div>
         )}
-      </AnimatePresence>
+      </AnimatePresence>, document.body)}
     </>
   );
 }

@@ -41,11 +41,9 @@ export function HeroSection() {
         className="object-cover"
       />
 
-      {/* Background hero video — resort montage. Mounted only after the page
-          load event + idle so its bytes never compete with the LCP image. We
-          use the "perfect day" montage rather than the old archway clip,
-          which resembled the neighbor's driveway and risked misdirecting
-          guests. The -480p file is a lighter re-encode of the same clip. */}
+      {/* Mounted only after load + idle so its bytes never compete with the LCP
+          image. Do not bring back the old archway clip: it resembled the
+          neighbor's driveway and risked misdirecting guests. */}
       {showVideo && (
         <video
           autoPlay
@@ -57,7 +55,7 @@ export function HeroSection() {
           aria-hidden="true"
           className="absolute inset-0 w-full h-full object-cover"
         >
-          <source src="/videos/rush-no-more-perfect-day-480p.mp4" type="video/mp4" />
+          <source src="/videos/rnm-hero-loop.mp4" type="video/mp4" />
         </video>
       )}
 

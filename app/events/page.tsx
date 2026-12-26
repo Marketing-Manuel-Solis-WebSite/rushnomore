@@ -1,6 +1,5 @@
 'use client';
 
-import { useRef, useEffect } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
 import { motion } from 'framer-motion';
@@ -8,7 +7,7 @@ import { SITE, RALLY_RV, REVIEWS } from '@/data/site';
 import { BookingCTA, SectionHeader } from '@/components/ui';
 import { FadeIn } from '@/components/motion';
 import { JsonLd } from '@/components/seo/JsonLd';
-import { breadcrumbSchema, faqSchema, videoSchema } from '@/lib/seo';
+import { breadcrumbSchema, faqSchema } from '@/lib/seo';
 import {
   ExternalLink, Star, ArrowRight, ChevronDown,
   MapPin, Users, Music, Beer, Car, Calendar,
@@ -49,19 +48,10 @@ const WEDDING_FEATURES = [
 ];
 
 export default function EventsPage() {
-  const videoRef = useRef<HTMLVideoElement>(null);
-
-  useEffect(() => {
-    const v = videoRef.current;
-    if (!v) return;
-    v.play().catch(() => {});
-  }, []);
-
   return (
     <>
       {/* Schema — no Event markup until next rally / car show dates are confirmed */}
       <JsonLd data={breadcrumbSchema([{ name: 'Home', url: '/' }, { name: 'Events', url: '/events' }])} />
-      <JsonLd data={videoSchema({ name: 'Events at Rush No More — Sturgis Rally & Car Show', description: 'Experience the Sturgis Motorcycle Rally and Dakota Rods & Classics Car Show at Rush No More RV Resort. Beer garden, live music, and the ultimate rally base camp.', thumbnailUrl: '/images/BikeRally/IMG_9865.JPG', contentUrl: '/videos/RNM-events.mp4', uploadDate: '2025-01-01' })} />
       <JsonLd data={faqSchema([
         { q: 'When is the next Sturgis Motorcycle Rally?', a: 'The Sturgis Motorcycle Rally is held every August in Sturgis, SD. Dates for the next rally are to be confirmed — call us for current dates and rally availability. Rush No More is located just 5 miles from Main Street Sturgis.' },
         { q: 'How far is Rush No More from the Sturgis Rally?', a: 'Rush No More is only 5 miles (7 minutes) from Main Street Sturgis, making it one of the closest campgrounds to the rally action.' },
@@ -72,24 +62,23 @@ export default function EventsPage() {
       ])} />
 
       {/* ═══════════════════════════════════════════════════════════════
-          HERO — Full-screen video background
+          HERO, full-screen photo background
       ═══════════════════════════════════════════════════════════════ */}
       <section className="relative min-h-[85vh] flex items-center justify-center overflow-hidden bg-brand-navy">
-        <video
-          ref={videoRef}
-          className="absolute inset-0 w-full h-full object-cover"
-          src="/videos/RNM-events.mp4"
-          autoPlay
-          muted
-          loop
-          playsInline
-          poster="/images/DSC05580-s.png"
+        <Image
+          src="/images/BikeRally/IMG_8213-v2.jpg"
+          alt="A covered motorcycle under a red canopy beside an RV at Rush No More during the Sturgis Rally, at sunset"
+          fill
+          priority
+          sizes="100vw"
+          className="object-cover object-[20%_50%] md:object-center"
         />
-        <div className="absolute inset-0 bg-black/30" />
+        <div className="absolute inset-0 bg-black/40 md:bg-black/25" />
+        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(0,0,0,0.7)_0%,rgba(0,0,0,0.5)_50%,rgba(0,0,0,0)_85%)]" />
 
         <div className="relative z-20 max-w-5xl mx-auto px-8 text-center text-white">
           <motion.span
-            className="badge-gold mb-8 inline-block !bg-brand-gold/30 !text-brand-gold-light"
+            className="badge-gold mb-8 inline-block !bg-brand-gold/30 !text-white"
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5 }}
@@ -199,7 +188,7 @@ export default function EventsPage() {
                 <div className="relative rounded-3xl overflow-hidden shadow-lodge-xl group border-2 border-white aspect-[4/3]">
                   <div
                     className="absolute inset-0 bg-cover bg-center transition-transform duration-[1.2s] ease-out group-hover:scale-110"
-                    style={{ backgroundImage: "url('/images/BikeRally/IMG_9865.JPG')" }}
+                    style={{ backgroundImage: "url('/images/EventCenter/IMG_7511-v2.jpg')" }}
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-brand-navy/60 via-transparent to-transparent" />
                   <div className="absolute top-5 left-5 z-10">
@@ -286,13 +275,11 @@ export default function EventsPage() {
               <span className="text-xs font-black uppercase tracking-[0.2em] text-brand-gold">Rally Moments</span>
               <div className="h-px flex-1 max-w-[60px] bg-brand-gold/30" />
             </div>
-            <div className="grid grid-cols-2 md:grid-cols-5 gap-3">
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
               {[
-                { src: '/images/BikeRally/IMG_9865.JPG', alt: 'Sturgis Rally bikes at Rush No More' },
-                { src: '/images/BikeRally/IMG_9866.JPG', alt: 'Motorcycle lineup during Sturgis Rally' },
-                { src: '/images/BikeRally/IMG_9867.JPG', alt: 'Rally riders gathering at the resort' },
-                { src: '/images/BikeRally/IMG_9868.JPG', alt: 'Sturgis Rally atmosphere at Rush No More' },
-                { src: '/images/BikeRally/IMG_9869.JPG', alt: 'Riders relaxing during Sturgis Rally at Rush No More' },
+                { src: '/images/BikeRally/IMG_8215.jpg', alt: 'A covered motorcycle trailer and tents under the pines at Rush No More during the Sturgis Rally' },
+                { src: '/images/BikeRally/IMG_8205.jpg', alt: 'Motorcycles parked under a red canopy beside a tent among the pine trees at Rush No More during the Sturgis Rally' },
+                { src: '/images/BikeRally/IMG_8206.jpg', alt: 'Tents pitched along a fence under a large pine at Rush No More, with RVs and a motorcycle parked behind during the Sturgis Rally' },
               ].map((photo, i) => (
                 <motion.div
                   key={i}
@@ -307,7 +294,7 @@ export default function EventsPage() {
                     alt={photo.alt}
                     fill
                     className="object-cover transition-transform duration-700 group-hover:scale-110"
-                    sizes="(max-width: 768px) 50vw, 20vw"
+                    sizes="(max-width: 640px) 100vw, 33vw"
                   />
                 </motion.div>
               ))}
@@ -625,8 +612,8 @@ export default function EventsPage() {
               <div className="space-y-3 pt-8">
                 <div className="aspect-square rounded-2xl overflow-hidden shadow-lodge-lg group border border-white/10 relative">
                   <Image
-                    src="/images/EventCenter/IMG_7773.jpeg"
-                    alt="Event area at Rush No More car show"
+                    src="/images/EventCenter/IMG_7777.jpg"
+                    alt="Outdoor ceremony seating under the pines at Rush No More"
                     fill
                     className="object-cover transition-transform duration-700 group-hover:scale-110"
                     sizes="(max-width: 1024px) 50vw, 25vw"
@@ -672,14 +659,13 @@ export default function EventsPage() {
           <FadeIn>
             <div className="mb-16">
               {/* Main large image */}
-              <div className="relative rounded-3xl overflow-hidden shadow-lodge-xl border-2 border-white aspect-[21/9] mb-4 group">
+              <div className="relative rounded-3xl overflow-hidden shadow-lodge-xl border-2 border-white aspect-[4/3] md:aspect-[21/9] mb-4 group">
                 <Image
-                  src="/images/EventCenter/IMG_7513.jpeg"
+                  src="/images/EventCenter/IMG_7513-v2.jpg"
                   alt="Rush No More event center pavilion setup for a celebration"
                   fill
                   className="object-cover transition-transform duration-[1.2s] ease-out group-hover:scale-105"
                   sizes="(max-width: 1280px) 100vw, 1280px"
-                  priority
                 />
                 <div className="absolute inset-0 bg-gradient-to-r from-brand-navy/70 via-brand-navy/30 to-transparent" />
                 <div className="absolute bottom-0 left-0 right-0 md:right-auto p-8 md:p-12 z-10 max-w-xl">
@@ -690,10 +676,10 @@ export default function EventsPage() {
               {/* Supporting venue images */}
               <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
                 {[
-                  { src: '/images/EventCenter/IMG_7514.jpeg', alt: 'Event center interior with seating arrangement' },
+                  { src: '/images/EventCenter/IMG_7514-v2.jpg', alt: 'Event center interior with seating arrangement' },
                   { src: '/images/EventCenter/IMG_7644.jpeg', alt: 'Pavilion setup for a private event' },
-                  { src: '/images/EventCenter/IMG_7773.jpeg', alt: 'Outdoor event space at Rush No More' },
-                  { src: '/images/EventCenter/IMG_7775.jpeg', alt: 'Event center venue with Black Hills backdrop' },
+                  { src: '/images/EventCenter/IMG_7777.jpg', alt: 'Outdoor ceremony seating under the pines at Rush No More' },
+                  { src: '/images/EventCenter/IMG_7775-v2.jpg', alt: 'Rows of green benches under the pines at Rush No More' },
                 ].map((photo, i) => (
                   <motion.div
                     key={i}
@@ -788,7 +774,7 @@ export default function EventsPage() {
             {[
               { img: '/images/GeneralImagesPark/IMG_7379.jpeg', label: 'Resort Overview', span: 'col-span-2 row-span-2', aspect: 'aspect-square' },
               { img: '/images/EventCenter/IMG_7644.jpeg', label: 'Event Pavilion', span: '', aspect: 'aspect-[4/3]' },
-              { img: '/images/EventCenter/IMG_7514.jpeg', label: 'Event Space', span: '', aspect: 'aspect-[4/3]' },
+              { img: '/images/EventCenter/IMG_7514-v2.jpg', label: 'Event Space', span: '', aspect: 'aspect-[4/3]' },
               { img: '/images/BeerGarden/IMG_7364.jpeg', label: 'Beer Garden', span: '', aspect: 'aspect-[4/3]' },
               { img: '/images/PeoplePlaying/IMG_7608.jpeg', label: 'Fun & Community', span: '', aspect: 'aspect-[4/3]' },
               { img: '/images/Pool/PoolWithPeople.jpeg', label: 'Pool & Hot Tubs', span: 'col-span-2', aspect: 'aspect-[21/9]' },
